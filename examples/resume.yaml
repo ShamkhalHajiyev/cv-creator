@@ -1,0 +1,291 @@
+# =============================================================================
+# Resume YAML Configuration - Shamkhal Hajiyev
+# =============================================================================
+# Data Scientist | Machine Learning Engineer
+# =============================================================================
+
+contact:
+  name: "Shamkhal Hajiyev"
+  title: "Data Scientist | Machine Learning Engineer"
+  email: "hajiyev.shamkhal@gmail.com"
+  phone: "+48 576 086 031"
+  location: "Wrocław, Poland"
+  linkedin: "linkedin.com/in/shamkhal-hajiyev"
+  github: "github.com/ShamkhalHajiyev"
+  website: ""
+  photo: "assets/photo.jpg"
+
+summary: |
+  Results-oriented Data Scientist & Machine Learning Engineer with 4+ years of experience. 
+  Skilled in Python, SQL, and cloud platforms (Azure ML, Databricks, PySpark). 
+  Proven expertise in scalable ML pipelines and ETL automation with Airflow.
+
+summary_in_sidebar: false
+
+sections_order:
+  - summary
+  - experience
+  - education
+
+# =============================================================================
+# SKILLS
+# =============================================================================
+skills:
+  - category: "Programming"
+    priority: 1
+    enabled: true
+    skills:
+      - name: "Python"
+        level: 5
+        tags: [core, ml, data]
+        enabled: true
+      - name: "R"
+        level: 3
+        tags: [data, statistics]
+        enabled: true
+      - name: "SQL"
+        level: 5
+        tags: [core, data]
+        enabled: true
+      - name: "Git"
+        level: 4
+        tags: [core]
+        enabled: true
+      - name: "Docker"
+        level: 4
+        tags: [devops, cloud]
+        enabled: true
+      - name: "Bash"
+        level: 3
+        tags: [devops]
+        enabled: true
+
+  - category: "ML & AI"
+    priority: 2
+    enabled: true
+    skills:
+      - name: "Statistics"
+        level: 5
+        tags: [ml, data]
+        enabled: true
+      - name: "Deep Learning"
+        level: 4
+        tags: [ml, ai]
+        enabled: true
+      - name: "Time Series"
+        level: 5
+        tags: [ml, forecasting]
+        enabled: true
+      - name: "GenAI"
+        level: 4
+        tags: [ml, ai, llm]
+        enabled: true
+      - name: "LLMs"
+        level: 4
+        tags: [ml, ai, llm]
+        enabled: true
+
+  - category: "Data Engineering"
+    priority: 3
+    enabled: true
+    skills:
+      - name: "ETL"
+        level: 5
+        tags: [data, engineering]
+        enabled: true
+      - name: "Data Wrangling"
+        level: 5
+        tags: [data]
+        enabled: true
+      - name: "Airflow"
+        level: 4
+        tags: [data, engineering]
+        enabled: true
+      - name: "API Integration"
+        level: 4
+        tags: [engineering]
+        enabled: true
+
+  - category: "Cloud & Big Data"
+    priority: 4
+    enabled: true
+    skills:
+      - name: "Azure ML"
+        level: 5
+        tags: [cloud, ml]
+        enabled: true
+      - name: "Databricks"
+        level: 4
+        tags: [cloud, data]
+        enabled: true
+      - name: "Fabric"
+        level: 3
+        tags: [cloud, data]
+        enabled: true
+      - name: "PySpark"
+        level: 4
+        tags: [cloud, data]
+        enabled: true
+
+# =============================================================================
+# EXPERIENCE
+# =============================================================================
+experience:
+  - id: "align-ds"
+    company: "Align Technology"
+    location: "Wrocław, Poland"
+    title: "Data Science Specialist"
+    start_date: "01/2023"
+    end_date: "Present"
+    tags: [ml, cloud, leadership]
+    enabled: true
+    priority: 1
+    bullets:
+      - text: "Designed and deployed an ensemble model in Azure ML (CatBoost, LightGBM, XGBoost) to predict order conversion probability, delivering real-time Power BI insights with SHAP-based interpretability."
+        tags: [ml, azure, explainability]
+        sub_bullets: []
+        enabled: true
+      - text: "Built an Azure ML model to forecast conversion timelines, integrating results into Power BI dashboards for accurate sales planning."
+        tags: [ml, azure, forecasting]
+        sub_bullets: []
+        enabled: true
+      - text: "Developed and deployed a churn prediction system in Azure ML with scalable feature engineering and ensemble modeling."
+        tags: [ml, azure]
+        sub_bullets: []
+        enabled: true
+      - text: "Integrated SHAP explanations and automated reporting for actionable retention insights."
+        tags: [ml, explainability]
+        sub_bullets: []
+        enabled: true
+      - text: "Designed and deployed LSTM and ARIMA models to generate monthly/quarterly forecasts to predict feature sales."
+        tags: [ml, forecasting, deep-learning]
+        sub_bullets: []
+        enabled: true
+      - text: "Engineered a high-performance analytics pipeline using Polars and multiprocessing for millions of records."
+        tags: [data, engineering]
+        sub_bullets: []
+        enabled: true
+      - text: "Built an advanced k-Nearest Neighbors pipeline in Azure ML with automated KPI calculations and data warehouse integration."
+        tags: [ml, azure, data]
+        sub_bullets: []
+        enabled: true
+
+  - id: "crisil-ds"
+    company: "CRISIL Irevna Poland"
+    location: "Wrocław, Poland"
+    title: "Data Scientist – Research Analyst"
+    start_date: "04/2021"
+    end_date: "12/2022"
+    tags: [data, finance, engineering]
+    enabled: true
+    priority: 2
+    bullets:
+      - text: "Developed and deployed a Dash web application (Python, Docker, MySQL) for portfolio managers to analyze risk exposure and optimize asset allocation."
+        tags: [data, visualization, finance]
+        sub_bullets: []
+        enabled: true
+      - text: "Maintained and optimized a MySQL Server database, ensuring integrity and consistency across financial datasets."
+        tags: [data, database]
+        sub_bullets: []
+        enabled: true
+      - text: "Automated and streamlined ETL workflows using Airflow, Luigi, Pandas, Polars, and NumPy."
+        tags: [data, engineering, etl]
+        sub_bullets: []
+        enabled: true
+
+# =============================================================================
+# EDUCATION
+# =============================================================================
+education:
+  - id: "uw-masters"
+    institution: "University of Warsaw"
+    degree: "Master of Arts"
+    field: "Data Science and Business Analytics"
+    location: "Warsaw, Poland"
+    start_date: "10/2019"
+    end_date: "07/2021"
+    gpa: null
+    honors: []
+    enabled: true
+    priority: 1
+
+  - id: "ada-bachelors"
+    institution: "ADA University"
+    degree: "Bachelor of Science"
+    field: "Economics"
+    location: "Baku, Azerbaijan"
+    start_date: "09/2014"
+    end_date: "07/2019"
+    gpa: null
+    honors: []
+    enabled: true
+    priority: 2
+
+# =============================================================================
+# PROJECTS
+# =============================================================================
+projects: []
+
+# =============================================================================
+# CERTIFICATIONS
+# =============================================================================
+certificates:
+  - id: "dp-100"
+    name: "Azure Data Scientist Associate"
+    issuer: "Microsoft"
+    date: "2023"
+    url: null
+    enabled: true
+
+  - id: "dl-ml-spec"
+    name: "ML Specialization"
+    issuer: "DeepLearning.AI"
+    date: "2022"
+    url: null
+    enabled: true
+
+  - id: "ai-900"
+    name: "Azure AI Fundamentals"
+    issuer: "Microsoft"
+    date: "2022"
+    url: null
+    enabled: true
+
+  - id: "dp-900"
+    name: "Azure Data Fundamentals"
+    issuer: "Microsoft"
+    date: "2021"
+    url: null
+    enabled: true
+
+  - id: "az-900"
+    name: "Azure Fundamentals"
+    issuer: "Microsoft"
+    date: "2021"
+    url: null
+    enabled: true
+
+# =============================================================================
+# LANGUAGES
+# =============================================================================
+languages:
+  - name: "Azerbaijani"
+    level: "Native"
+    enabled: true
+  - name: "English"
+    level: "Fluent"
+    enabled: true
+  - name: "Turkish"
+    level: "Fluent"
+    enabled: true
+  - name: "Polish"
+    level: "Basic"
+    enabled: true
+
+# =============================================================================
+# HOBBIES / INTERESTS
+# =============================================================================
+hobbies:
+  - "Machine Learning Research"
+  - "Open Source Contributing"
+  - "Tech Blogging"

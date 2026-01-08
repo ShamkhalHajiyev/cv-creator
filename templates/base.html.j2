@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ resume.contact.name }} - Resume</title>
+    <style>
+{{ css }}
+    </style>
+</head>
+<body>
+    <div class="resume">
+        <!-- Left Sidebar -->
+        <aside class="sidebar">
+            <!-- Photo -->
+            {% if photo %}
+            <div class="photo-container">
+                <img src="{{ photo }}" alt="{{ resume.contact.name }}" class="photo">
+            </div>
+            {% endif %}
+
+            <!-- Contact Info -->
+            <section class="contact">
+                {% if resume.contact.location %}
+                <div class="contact-item">
+                    <span class="icon">{{ icons.location | safe }}</span>
+                    <span>{{ resume.contact.location }}</span>
+                </div>
+                {% endif %}
+
+                {% if resume.contact.email %}
+                <div class="contact-item">
+                    <span class="icon">{{ icons.email | safe }}</span>
+                    <a href="mailto:{{ resume.contact.email }}">{{ resume.contact.email }}</a>
+                </div>
+                {% endif %}
+
+                {% if resume.contact.phone %}
+                <div class="contact-item">
+                    <span class="icon">{{ icons.phone | safe }}</span>
+                    <span>{{ resume.contact.phone }}</span>
+                </div>
+                {% endif %}
+
+                {% if resume.contact.linkedin %}
+                <div class="contact-item">
+                    <span class="icon">{{ icons.linkedin | safe }}</span>
+                    <a href="https://{{ resume.contact.linkedin | replace('https://', '') | replace('http://', '') }}">{{ resume.contact.linkedin | replace('https://', '') | replace('http://', '') | replace('www.', '') }}</a>
+                </div>
+                {% endif %}
+
+                {% if resume.contact.github %}
+                <div class="contact-item">
+                    <span class="icon">{{ icons.github | safe }}</span>
+                    <a href="https://{{ resume.contact.github | replace('https://', '') | replace('http://', '') }}">{{ resume.contact.github | replace('https://', '') | replace('http://', '') | replace('www.', '') }}</a>
+                </div>
+                {% endif %}
+
+                {% if resume.contact.website %}
+                <div class="contact-item">
+                    <span class="icon">{{ icons.website | safe }}</span>
+                    <a href="{{ resume.contact.website }}">{{ resume.contact.website | replace('https://', '') | replace('http://', '') }}</a>
+                </div>
+                {% endif %}
+            </section>
+
+            <!-- Summary in Sidebar (if configured) -->
+            {% if resume.summary_in_sidebar and resume.summary %}
+            <section class="sidebar-section">
+                <h2 class="section-title">PROFILE</h2>
+                <p class="summary-text">{{ resume.summary }}</p>
+            </section>
+            {% endif %}
+
+            <!-- Skills -->
+            {% if resume.skills %}
+            <section class="sidebar-section">
+                <h2 class="section-title">SKILLS</h2>
+                {% for group in resume.skills %}
+                <div class="skill-group">
+                    <h3 class="skill-category">{{ group.category }}</h3>
+                    <div class="skills-list">
+                        {% for skill in group.skills %}
+                        <span class="skill-item">{{ skill.name }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endfor %}
+            </section>
+            {% endif %}
+
+            <!-- Languages -->
+            {% if resume.languages %}
+            <section class="sidebar-section">
+                <h2 class="section-title">LANGUAGES</h2>
+                <ul class="languages-list">
+                    {% for lang in resume.languages %}
+                    <li><strong>{{ lang.name }}</strong> – {{ lang.level }}</li>
+                    {% endfor %}
+                </ul>
+            </section>
+            {% endif %}
+
+            <!-- Certificates -->
+            {% if resume.certificates %}
+            <section class="sidebar-section">
+                <h2 class="section-title">CERTIFICATIONS</h2>
+                <ul class="certificates-list">
+                    {% for cert in resume.certificates %}
+                    <li>
+                        <strong>{{ cert.name }}</strong>
+                        <span class="cert-issuer">{{ cert.issuer }}</span>
+                        {% if cert.date %}
+                        <span class="cert-date">{{ cert.date }}</span>
+                        {% endif %}
+                    </li>
+                    {% endfor %}
+                </ul>
+            </section>
+            {% endif %}
+
+            <!-- Hobbies -->
+            {% if resume.hobbies %}
+            <section class="sidebar-section">
+                <h2 class="section-title">INTERESTS</h2>
+                <p class="hobbies-text">{{ resume.hobbies | join(', ') }}</p>
+            </section>
+            {% endif %}
+        </aside>
+
+        <!-- Main Content -->
+        <main class="content">
+            <!-- Header -->
+            <header class="header">
+                <h1 class="name">{{ resume.contact.name }}</h1>
+                <p class="title">{{ resume.contact.title }}</p>
+            </header>
+
+            <!-- Summary in Main (if configured) -->
+            {% if not resume.summary_in_sidebar and resume.summary %}
+            <section class="main-section">
+                <h2 class="section-title">PROFESSIONAL SUMMARY</h2>
+                <p class="summary-text">{{ resume.summary }}</p>
+            </section>
+            {% endif %}
+
+            <!-- Experience -->
+            {% if resume.experience %}
+            <section class="main-section">
+                <h2 class="section-title">EXPERIENCE</h2>
+                {% for exp in resume.experience %}
+                <div class="experience-entry">
+                    <div class="entry-header">
+                        <div class="entry-left">
+                            <h3 class="job-title">{{ exp.title }}</h3>
+                            <p class="company">{{ exp.company }}{% if exp.location %} · {{ exp.location }}{% endif %}</p>
+                        </div>
+                        <div class="entry-right">
+                            <span class="dates">{{ exp.start_date }} – {{ exp.end_date }}</span>
+                        </div>
+                    </div>
+                    {% if exp.bullets %}
+                    <ul class="bullets">
+                        {% for bullet in exp.bullets %}
+                        <li>
+                            {{ bullet.text }}
+                            {% if bullet.sub_bullets %}
+                            <ul class="sub-bullets">
+                                {% for sub in bullet.sub_bullets %}
+                                <li>{{ sub }}</li>
+                                {% endfor %}
+                            </ul>
+                            {% endif %}
+                        </li>
+                        {% endfor %}
+                    </ul>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </section>
+            {% endif %}
+
+            <!-- Education -->
+            {% if resume.education %}
+            <section class="main-section">
+                <h2 class="section-title">EDUCATION</h2>
+                {% for edu in resume.education %}
+                <div class="education-entry">
+                    <div class="entry-header">
+                        <div class="entry-left">
+                            <h3 class="degree">{{ edu.degree }} in {{ edu.field }}</h3>
+                            <p class="institution">{{ edu.institution }}{% if edu.location %} · {{ edu.location }}{% endif %}</p>
+                        </div>
+                        <div class="entry-right">
+                            <span class="dates">{% if edu.start_date %}{{ edu.start_date }} – {% endif %}{{ edu.end_date }}</span>
+                            {% if edu.gpa %}
+                            <span class="gpa">GPA: {{ edu.gpa }}</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% if edu.honors %}
+                    <p class="honors">{{ edu.honors | join(', ') }}</p>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </section>
+            {% endif %}
+
+            <!-- Projects -->
+            {% if resume.projects %}
+            <section class="main-section">
+                <h2 class="section-title">PROJECTS</h2>
+                {% for project in resume.projects %}
+                <div class="project-entry">
+                    <div class="entry-header">
+                        <div class="entry-left">
+                            <h3 class="project-name">{{ project.name }}</h3>
+                            {% if project.technologies %}
+                            <p class="technologies">{{ project.technologies | join(' · ') }}</p>
+                            {% endif %}
+                        </div>
+                        {% if project.url %}
+                        <div class="entry-right">
+                            <a href="{{ project.url }}" class="project-link">View Project</a>
+                        </div>
+                        {% endif %}
+                    </div>
+                    <p class="project-description">{{ project.description }}</p>
+                    {% if project.bullets %}
+                    <ul class="bullets">
+                        {% for bullet in project.bullets %}
+                        <li>{{ bullet.text }}</li>
+                        {% endfor %}
+                    </ul>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </section>
+            {% endif %}
+        </main>
+    </div>
+</body>
+</html>

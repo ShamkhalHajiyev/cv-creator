@@ -1,0 +1,399 @@
+/* CVGen Modern Blue Theme */
+/* Professional, minimalist design with blue accent */
+
+/* ============================================
+   CSS Variables - Design Tokens
+   ============================================ */
+:root {
+    /* Colors */
+    --color-primary: #2563EB;
+    --color-primary-light: #3B82F6;
+    --color-primary-dark: #1D4ED8;
+    
+    --color-text-primary: #1E293B;
+    --color-text-secondary: #475569;
+    --color-text-muted: #64748B;
+    
+    --color-bg-main: #FFFFFF;
+    --color-bg-sidebar: #F8FAFC;
+    --color-border: #E2E8F0;
+    --color-divider: #CBD5E1;
+    
+    /* Typography */
+    --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-size-xs: 9pt;
+    --font-size-sm: 10pt;
+    --font-size-base: 11pt;
+    --font-size-lg: 12pt;
+    --font-size-xl: 14pt;
+    --font-size-2xl: 18pt;
+    --font-size-3xl: 24pt;
+    
+    /* Spacing */
+    --spacing-xs: 4pt;
+    --spacing-sm: 8pt;
+    --spacing-md: 12pt;
+    --spacing-lg: 16pt;
+    --spacing-xl: 24pt;
+    
+    /* Layout */
+    --sidebar-width: 35%;
+    --content-width: 65%;
+}
+
+/* ============================================
+   Base Styles
+   ============================================ */
+@page {
+    size: A4;
+    margin: 0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family);
+    font-size: var(--font-size-base);
+    line-height: 1.5;
+    color: var(--color-text-primary);
+    background: var(--color-bg-main);
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    color: var(--color-primary);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* ============================================
+   Resume Layout
+   ============================================ */
+.resume {
+    display: flex;
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto;
+    background: var(--color-bg-main);
+}
+
+/* ============================================
+   Sidebar
+   ============================================ */
+.sidebar {
+    width: var(--sidebar-width);
+    background: var(--color-bg-sidebar);
+    padding: var(--spacing-xl);
+    border-right: 1px solid var(--color-border);
+}
+
+.photo-container {
+    text-align: center;
+    margin-bottom: var(--spacing-xl);
+}
+
+.photo {
+    width: 120pt;
+    height: 120pt;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* Contact */
+.contact {
+    margin-bottom: var(--spacing-xl);
+}
+
+.contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-sm);
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+    word-break: break-word;
+}
+
+.contact-item .icon {
+    flex-shrink: 0;
+    color: var(--color-primary);
+    margin-top: 2pt;
+}
+
+.contact-item .icon svg {
+    width: 14pt;
+    height: 14pt;
+}
+
+.contact-item a {
+    color: var(--color-text-secondary);
+}
+
+.contact-item a:hover {
+    color: var(--color-primary);
+}
+
+/* Sidebar Sections */
+.sidebar-section {
+    margin-bottom: var(--spacing-xl);
+}
+
+.sidebar-section .section-title {
+    font-size: var(--font-size-sm);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--color-primary);
+    margin-bottom: var(--spacing-md);
+    padding-bottom: var(--spacing-xs);
+    border-bottom: 2px solid var(--color-primary);
+}
+
+/* Skills */
+.skill-group {
+    margin-bottom: var(--spacing-md);
+}
+
+.skill-category {
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    color: var(--color-text-primary);
+    margin-bottom: var(--spacing-xs);
+}
+
+.skills-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-xs);
+}
+
+.skill-item {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-secondary);
+    background: var(--color-bg-main);
+    padding: 2pt 6pt;
+    border-radius: 3pt;
+    border: 1px solid var(--color-border);
+}
+
+/* Languages */
+.languages-list {
+    list-style: none;
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+}
+
+.languages-list li {
+    margin-bottom: var(--spacing-xs);
+}
+
+/* Certificates */
+.certificates-list {
+    list-style: none;
+    font-size: var(--font-size-xs);
+}
+
+.certificates-list li {
+    margin-bottom: var(--spacing-sm);
+    color: var(--color-text-secondary);
+}
+
+.certificates-list strong {
+    display: block;
+    color: var(--color-text-primary);
+    font-size: var(--font-size-sm);
+}
+
+.cert-issuer {
+    display: block;
+    color: var(--color-text-muted);
+}
+
+.cert-date {
+    color: var(--color-text-muted);
+}
+
+/* Hobbies */
+.hobbies-text {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+    line-height: 1.6;
+}
+
+/* Summary in sidebar */
+.summary-text {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+    line-height: 1.6;
+}
+
+/* ============================================
+   Main Content
+   ============================================ */
+.content {
+    width: var(--content-width);
+    padding: var(--spacing-xl);
+}
+
+/* Header */
+.header {
+    margin-bottom: var(--spacing-xl);
+    padding-bottom: var(--spacing-lg);
+    border-bottom: 2px solid var(--color-primary);
+}
+
+.name {
+    font-size: var(--font-size-3xl);
+    font-weight: 700;
+    color: var(--color-text-primary);
+    letter-spacing: -0.02em;
+    margin-bottom: var(--spacing-xs);
+}
+
+.title {
+    font-size: var(--font-size-lg);
+    font-weight: 400;
+    color: var(--color-primary);
+    letter-spacing: 0.02em;
+}
+
+/* Main Sections */
+.main-section {
+    margin-bottom: var(--spacing-xl);
+}
+
+.main-section .section-title {
+    font-size: var(--font-size-sm);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--color-primary);
+    margin-bottom: var(--spacing-md);
+    padding-bottom: var(--spacing-xs);
+    border-bottom: 2px solid var(--color-primary);
+}
+
+.main-section .summary-text {
+    font-size: var(--font-size-base);
+    color: var(--color-text-secondary);
+    line-height: 1.7;
+}
+
+/* Experience & Education Entries */
+.experience-entry,
+.education-entry,
+.project-entry {
+    margin-bottom: var(--spacing-lg);
+}
+
+.entry-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: var(--spacing-sm);
+}
+
+.entry-left {
+    flex: 1;
+}
+
+.entry-right {
+    text-align: right;
+    flex-shrink: 0;
+    margin-left: var(--spacing-md);
+}
+
+.job-title,
+.degree,
+.project-name {
+    font-size: var(--font-size-base);
+    font-weight: 600;
+    color: var(--color-text-primary);
+    margin-bottom: 2pt;
+}
+
+.company,
+.institution,
+.technologies {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+}
+
+.dates {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+    white-space: nowrap;
+}
+
+.gpa {
+    display: block;
+    font-size: var(--font-size-xs);
+    color: var(--color-text-muted);
+    margin-top: 2pt;
+}
+
+.honors {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+    font-style: italic;
+    margin-top: var(--spacing-xs);
+}
+
+/* Bullets */
+.bullets {
+    margin-left: var(--spacing-lg);
+    margin-top: var(--spacing-sm);
+}
+
+.bullets li {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+    margin-bottom: var(--spacing-xs);
+    line-height: 1.5;
+}
+
+.bullets li::marker {
+    color: var(--color-primary);
+}
+
+.sub-bullets {
+    margin-left: var(--spacing-md);
+    margin-top: var(--spacing-xs);
+    list-style-type: circle;
+}
+
+.sub-bullets li {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-muted);
+}
+
+/* Projects */
+.project-description {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+    margin-bottom: var(--spacing-sm);
+}
+
+.project-link {
+    font-size: var(--font-size-xs);
+    color: var(--color-primary);
+}
+
+/* ============================================
+   Print Optimizations
+   ============================================ */
+@media print {
+    body {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+    
+    .resume {
+        box-shadow: none;
+    }
+}

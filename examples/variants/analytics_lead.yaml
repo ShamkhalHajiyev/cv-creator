@@ -1,0 +1,95 @@
+# =============================================================================
+# Analytics Lead Variant
+# =============================================================================
+# This variant tailors the resume for Analytics Lead / Senior Analyst positions.
+# It emphasizes business analytics, data visualization, and leadership.
+# =============================================================================
+
+name: "Analytics Lead"
+description: "Tailored for Analytics Lead and Senior Analyst positions"
+
+merge_strategy:
+  experience: by_id
+  education: by_id
+  skills: replace
+  projects: by_id
+  certificates: by_id
+
+# Override summary to emphasize analytics leadership
+summary: |
+  Senior Data Analyst with 4+ years of experience transforming complex data 
+  into actionable business insights. Expert in Power BI, SQL, and Python for 
+  advanced analytics. Strong track record of building dashboards and reporting 
+  systems that drive strategic decision-making.
+
+# Reorder skills to emphasize analytics
+skills:
+  - category: "Analytics & Visualization"
+    priority: 1
+    enabled: true
+    skills:
+      - name: "Power BI"
+        level: 5
+        tags: [analytics, visualization]
+        enabled: true
+      - name: "SQL"
+        level: 5
+        tags: [analytics, data]
+        enabled: true
+      - name: "Excel"
+        level: 5
+        tags: [analytics]
+        enabled: true
+      - name: "Tableau"
+        level: 3
+        tags: [visualization]
+        enabled: true
+      - name: "Dash"
+        level: 4
+        tags: [visualization]
+        enabled: true
+
+  - category: "Data Analysis"
+    priority: 2
+    enabled: true
+    skills:
+      - name: "Python"
+        level: 5
+        tags: [core]
+        enabled: true
+      - name: "Pandas"
+        level: 5
+        tags: [data]
+        enabled: true
+      - name: "Statistics"
+        level: 5
+        tags: [analytics]
+        enabled: true
+      - name: "Forecasting"
+        level: 4
+        tags: [analytics]
+        enabled: true
+
+  - category: "Cloud & Tools"
+    priority: 3
+    enabled: true
+    skills:
+      - name: "Azure"
+        level: 4
+        tags: [cloud]
+        enabled: true
+      - name: "Databricks"
+        level: 4
+        tags: [cloud, data]
+        enabled: true
+      - name: "Airflow"
+        level: 4
+        tags: [engineering]
+        enabled: true
+
+# Override job titles to emphasize analytics
+experience_overrides:
+  align-ds:
+    title: "Senior Data Analyst"
+  crisil-ds:
+    title: "Data Analyst"
